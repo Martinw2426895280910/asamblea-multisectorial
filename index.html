@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Asamblea Multisectorial</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Crimson+Pro:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --dark:   #1e2e35;
+      --mid:    #2d4550;
+      --accent: #c9a84c;
+      --light:  #f5f0e8;
+      --white:  #ffffff;
+    }
+    html, body { height: 100%; background: var(--dark); font-family: 'Crimson Pro', Georgia, serif; overflow-x: hidden; }
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 0%, #2d4550 0%, transparent 70%),
+        repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(255,255,255,.015) 40px, rgba(255,255,255,.015) 41px);
+      pointer-events: none; z-index: 0;
+    }
+    .shell {
+      position: relative; z-index: 1;
+      min-height: 100dvh; max-width: 430px;
+      margin: 0 auto;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 0 24px 48px;
+    }
+    .topbar { width: 100%; display: flex; align-items: center; justify-content: center; padding: 20px 0 8px; gap: 8px; }
+    .topbar-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, var(--accent)); }
+    .topbar-line.right { background: linear-gradient(to left, transparent, var(--accent)); }
+    .topbar-star { color: var(--accent); font-size: 14px; }
+
+    .logo-wrap {
+      margin-top: 24px; position: relative;
+      display: flex; align-items: center; justify-content: center;
+      animation: fadeUp .8s ease both;
+    }
+    .logo-glow {
+      position: absolute; width: 230px; height: 230px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(201,168,76,.22) 0%, transparent 70%);
+      animation: pulse 3s ease-in-out infinite;
+    }
+    .logo-svg { width: 210px; height: 210px; position: relative; z-index: 1; }
+
+    .title-block { text-align: center; margin-top: 24px; animation: fadeUp .8s .15s ease both; }
+    .eyebrow { font-family: 'Crimson Pro', serif; font-size: 11px; font-weight: 600; letter-spacing: .25em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .title { font-family: 'Playfair Display', serif; font-weight: 900; font-size: clamp(26px, 7vw, 34px); line-height: 1.1; color: var(--white); text-shadow: 0 2px 20px rgba(0,0,0,.4); }
+    .title span { color: var(--accent); }
+
+    .divider { display: flex; align-items: center; gap: 12px; margin: 24px 0; width: 100%; animation: fadeUp .8s .25s ease both; }
+    .divider-line { flex: 1; height: 1px; background: rgba(201,168,76,.3); }
+    .divider-icon { color: var(--accent); font-size: 18px; }
+
+    .tagline { text-align: center; font-size: 15px; line-height: 1.6; color: rgba(245,240,232,.7); max-width: 320px; margin-bottom: 12px; animation: fadeUp .8s .3s ease both; }
+
+    .buttons { width: 100%; display: flex; flex-direction: column; gap: 14px; margin-top: 28px; animation: fadeUp .8s .4s ease both; }
+    .btn {
+      display: flex; align-items: center; gap: 14px; width: 100%;
+      padding: 18px 22px; border-radius: 14px; text-decoration: none; border: none;
+      cursor: pointer; transition: transform .18s ease, box-shadow .18s ease;
+      -webkit-tap-highlight-color: transparent; position: relative; overflow: hidden;
+    }
+    .btn::after { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,0); transition: background .18s; }
+    .btn:active::after { background: rgba(255,255,255,.08); }
+    .btn:active { transform: scale(.97); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent) 0%, #e8c068 100%); box-shadow: 0 8px 28px rgba(201,168,76,.35), 0 2px 8px rgba(0,0,0,.2); }
+    .btn-primary:hover { box-shadow: 0 12px 36px rgba(201,168,76,.5); transform: translateY(-2px); }
+    .btn-secondary { background: rgba(255,255,255,.07); border: 1.5px solid rgba(201,168,76,.4); box-shadow: 0 4px 20px rgba(0,0,0,.2); backdrop-filter: blur(8px); }
+    .btn-secondary:hover { background: rgba(255,255,255,.12); transform: translateY(-2px); }
+    .btn-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
+    .btn-primary .btn-icon { background: rgba(0,0,0,.15); }
+    .btn-secondary .btn-icon { background: rgba(201,168,76,.15); }
+    .btn-text { display: flex; flex-direction: column; flex: 1; }
+    .btn-label { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 16px; line-height: 1.2; }
+    .btn-primary .btn-label { color: var(--dark); }
+    .btn-secondary .btn-label { color: var(--white); }
+    .btn-sub { font-size: 12px; margin-top: 2px; letter-spacing: .02em; }
+    .btn-primary .btn-sub { color: rgba(30,46,53,.7); }
+    .btn-secondary .btn-sub { color: rgba(245,240,232,.5); }
+    .btn-arrow { font-size: 18px; flex-shrink: 0; opacity: .7; }
+    .btn-primary .btn-arrow { color: var(--dark); }
+    .btn-secondary .btn-arrow { color: var(--accent); }
+
+    .footer { margin-top: 40px; text-align: center; animation: fadeUp .8s .55s ease both; }
+    .footer-line { height: 1px; background: rgba(201,168,76,.2); margin-bottom: 16px; }
+    .footer-text { font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: rgba(245,240,232,.3); }
+
+    @keyframes fadeUp { from { opacity:0; transform: translateY(22px); } to { opacity:1; transform: translateY(0); } }
+    @keyframes pulse { 0%,100% { transform: scale(1); opacity:.8; } 50% { transform: scale(1.08); opacity:1; } }
+  </style>
+</head>
+<body>
+<div class="shell">
+
+  <div class="topbar">
+    <div class="topbar-line"></div>
+    <span class="topbar-star">✦</span>
+    <span class="topbar-star">✦</span>
+    <span class="topbar-star">✦</span>
+    <div class="topbar-line right"></div>
+  </div>
+
+  <div class="logo-wrap">
+    <div class="logo-glow"></div>
+
+    <svg class="logo-svg" viewBox="0 0 200 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+      <!-- ══════════════════════════════════════
+           CORONA DE LAUREL — forma de copa
+           Los tallos salen del centro-base (100,185)
+           hacia afuera y luego suben por los lados
+           ══════════════════════════════════════ -->
+
+      <!-- TALLO IZQUIERDO: de base centro, curva hacia la izq y sube -->
+      <path d="M100 182 Q60 178 30 155 Q14 135 18 105"
+            stroke="#c9a84c" stroke-width="3.2" fill="none"
+            stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- TALLO DERECHO: espejo -->
+      <path d="M100 182 Q140 178 170 155 Q186 135 182 105"
+            stroke="#c9a84c" stroke-width="3.2" fill="none"
+            stroke-linecap="round" stroke-linejoin="round"/>
+
+      <!-- ── HOJAS IZQUIERDA (apuntan hacia afuera-arriba del tallo) ── -->
+      <!-- hoja 1 — zona baja -->
+      <ellipse cx="55" cy="174" rx="11" ry="5" transform="rotate(-20 55 174)" fill="#c9a84c"/>
+      <ellipse cx="45" cy="168" rx="10" ry="4.5" transform="rotate(-35 45 168)" fill="#c9a84c"/>
+      <!-- hoja 2 -->
+      <ellipse cx="34" cy="157" rx="11" ry="5" transform="rotate(-55 34 157)" fill="#c9a84c"/>
+      <ellipse cx="27" cy="145" rx="10" ry="4.5" transform="rotate(-65 27 145)" fill="#c9a84c"/>
+      <!-- hoja 3 -->
+      <ellipse cx="21" cy="132" rx="11" ry="5" transform="rotate(-78 21 132)" fill="#c9a84c"/>
+      <ellipse cx="18" cy="119" rx="10" ry="4.5" transform="rotate(-85 18 119)" fill="#c9a84c"/>
+      <!-- hoja 4 — zona alta -->
+      <ellipse cx="19" cy="106" rx="11" ry="5" transform="rotate(-95 19 106)" fill="#c9a84c"/>
+
+      <!-- ── HOJAS DERECHA (espejo) ── -->
+      <ellipse cx="145" cy="174" rx="11" ry="5" transform="rotate(20 145 174)" fill="#c9a84c"/>
+      <ellipse cx="155" cy="168" rx="10" ry="4.5" transform="rotate(35 155 168)" fill="#c9a84c"/>
+      <ellipse cx="166" cy="157" rx="11" ry="5" transform="rotate(55 166 157)" fill="#c9a84c"/>
+      <ellipse cx="173" cy="145" rx="10" ry="4.5" transform="rotate(65 173 145)" fill="#c9a84c"/>
+      <ellipse cx="179" cy="132" rx="11" ry="5" transform="rotate(78 179 132)" fill="#c9a84c"/>
+      <ellipse cx="182" cy="119" rx="10" ry="4.5" transform="rotate(85 182 119)" fill="#c9a84c"/>
+      <ellipse cx="181" cy="106" rx="11" ry="5" transform="rotate(95 181 106)" fill="#c9a84c"/>
+
+      <!-- ══════════════════════════════════════
+           PUÑO LEVANTADO — centrado
+           ══════════════════════════════════════ -->
+
+      <!-- Dedo meñique -->
+      <rect x="116" y="72" width="11" height="34" rx="5.5" fill="#c9a84c"/>
+      <!-- Dedo anular -->
+      <rect x="105" y="64" width="12" height="42" rx="6" fill="#c9a84c"/>
+      <!-- Dedo medio -->
+      <rect x="92"  y="60" width="13" height="46" rx="6.5" fill="#c9a84c"/>
+      <!-- Dedo índice -->
+      <rect x="79"  y="64" width="13" height="42" rx="6" fill="#c9a84c"/>
+
+      <!-- Nudillos (sombra sutil) -->
+      <rect x="79" y="100" width="48" height="8" rx="3" fill="#1a2830" opacity="0.2"/>
+
+      <!-- Palma -->
+      <rect x="76" y="104" width="52" height="44" rx="7" fill="#c9a84c"/>
+
+      <!-- Pulgar izquierdo -->
+      <path d="M76 128 C64 126 61 116 64 110 C67 104 76 108 76 114Z" fill="#c9a84c"/>
+      <!-- Línea separación pulgar -->
+      <path d="M76 114 L76 128" stroke="#1a2830" stroke-width="1.5" opacity="0.15" stroke-linecap="round"/>
+
+      <!-- Muñeca -->
+      <rect x="82" y="146" width="40" height="18" rx="5" fill="#c9a84c"/>
+      <!-- Línea muñeca -->
+      <line x1="82" y1="150" x2="122" y2="150" stroke="#1a2830" stroke-width="1.2" opacity="0.15"/>
+
+    </svg>
+  </div>
+
+  <div class="title-block">
+    <p class="eyebrow">Organización ciudadana</p>
+    <h1 class="title">Asamblea<br /><span>Multisectorial</span></h1>
+  </div>
+
+  <div class="divider">
+    <div class="divider-line"></div>
+    <span class="divider-icon">⚖</span>
+    <div class="divider-line"></div>
+  </div>
+
+  <p class="tagline">Unidad, participación y compromiso<br />por el bien común.</p>
+
+  <div class="buttons">
+    <a class="btn btn-primary"
+       href="https://gamma.app/docs/Asamblea-Multisectorial-wdwgec77mnhdqqv"
+       target="_blank" rel="noopener">
+      <div class="btn-icon">🏛️</div>
+      <div class="btn-text">
+        <span class="btn-label">Página Web</span>
+        <span class="btn-sub">Asamblea Multisectorial</span>
+      </div>
+      <span class="btn-arrow">→</span>
+    </a>
+    <a class="btn btn-secondary"
+       href="https://gamma.app/docs/Estatuto-Organico-Asamblea-Multisectorial-5hq2xqrbwir5rwx"
+       target="_blank" rel="noopener">
+      <div class="btn-icon">📄</div>
+      <div class="btn-text">
+        <span class="btn-label">Estatuto Orgánico</span>
+        <span class="btn-sub">Documento oficial de la organización</span>
+      </div>
+      <span class="btn-arrow">→</span>
+    </a>
+  </div>
+
+  <div class="footer">
+    <div class="footer-line"></div>
+    <p class="footer-text">Asamblea Multisectorial &nbsp;·&nbsp; 2026</p>
+  </div>
+
+</div>
+</body>
+</html>
