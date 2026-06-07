@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Estatuto Orgánico — Asamblea Multisectorial</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Crimson+Pro:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--dark:#1e2e35;--mid:#2d4550;--accent:#c9a84c;--light:#f5f0e8;--white:#ffffff;--text:#2c2c2c;}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Crimson Pro',Georgia,serif;background:var(--light);color:var(--text);line-height:1.8;}
+    /* HEADER */
+    .header{background:linear-gradient(135deg,var(--dark) 0%,var(--mid) 100%);color:var(--white);padding:48px 24px 36px;text-align:center;position:relative;overflow:hidden;}
+    .header::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(255,255,255,.02) 40px,rgba(255,255,255,.02) 41px);}
+    .header-inner{position:relative;z-index:1;max-width:700px;margin:0 auto;}
+    .header-logo{font-size:56px;margin-bottom:12px;}
+    .header-title{font-family:'Playfair Display',serif;font-size:clamp(22px,5vw,34px);font-weight:900;letter-spacing:.02em;margin-bottom:8px;}
+    .header-sub{font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;}
+    .header-divider{display:flex;align-items:center;gap:12px;justify-content:center;margin:16px 0;}
+    .hdl{width:60px;height:1px;background:var(--accent);}
+    .header-date{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(245,240,232,.5);}
+    /* NAV ÍNDICE */
+    .nav-index{background:var(--dark);padding:20px 24px;}
+    .nav-index-inner{max-width:800px;margin:0 auto;}
+    .nav-title{font-family:'Playfair Display',serif;font-size:13px;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:12px;}
+    .nav-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px;}
+    .nav-item{color:rgba(245,240,232,.65);font-size:12px;padding:4px 0;letter-spacing:.03em;cursor:pointer;transition:color .2s;}
+    .nav-item:hover{color:var(--accent);}
+    .nav-item a{color:inherit;text-decoration:none;}
+    /* CONTENIDO */
+    .content{max-width:800px;margin:0 auto;padding:40px 24px 80px;}
+    /* CAPÍTULO */
+    .capitulo{margin-bottom:48px;}
+    .cap-header{display:flex;align-items:center;gap:16px;margin-bottom:24px;padding-bottom:12px;border-bottom:2px solid var(--accent);}
+    .cap-num{width:44px;height:44px;border-radius:50%;background:var(--dark);color:var(--accent);font-family:'Playfair Display',serif;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+    .cap-title{font-family:'Playfair Display',serif;font-size:clamp(16px,4vw,22px);font-weight:700;color:var(--dark);line-height:1.2;}
+    .cap-sub{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-top:3px;}
+    /* ARTÍCULO */
+    .articulo{margin-bottom:20px;padding:20px 22px;background:var(--white);border-radius:8px;border-left:4px solid var(--accent);box-shadow:0 2px 8px rgba(0,0,0,.06);}
+    .art-num{font-family:'Playfair Display',serif;font-size:11px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+    .art-title{font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--dark);margin-bottom:8px;}
+    .art-text{font-size:14px;line-height:1.8;color:#3a3a3a;}
+    .art-text p{margin-bottom:8px;}
+    .art-text ul{padding-left:20px;margin:8px 0;}
+    .art-text ul li{margin-bottom:6px;}
+    .art-text strong{color:var(--dark);font-weight:700;}
+    /* DESTACADO */
+    .highlight{background:linear-gradient(135deg,rgba(201,168,76,.08),rgba(201,168,76,.04));border:1px solid rgba(201,168,76,.3);border-radius:8px;padding:16px 20px;margin:12px 0;font-size:14px;line-height:1.75;}
+    /* TIPO CONVOCATORIA */
+    .conv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:12px;}
+    .conv-card{border-radius:8px;padding:16px;border:1px solid;}
+    .conv-a{background:rgba(59,130,246,.06);border-color:rgba(59,130,246,.3);}
+    .conv-b{background:rgba(34,197,94,.06);border-color:rgba(34,197,94,.3);}
+    .conv-c{background:rgba(239,68,68,.06);border-color:rgba(239,68,68,.3);}
+    .conv-label{font-family:'Playfair Display',serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px;}
+    .conv-a .conv-label{color:#2563eb;}
+    .conv-b .conv-label{color:#16a34a;}
+    .conv-c .conv-label{color:#dc2626;}
+    .conv-name{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;color:var(--dark);margin-bottom:6px;}
+    .conv-desc{font-size:12px;line-height:1.65;color:#555;}
+    /* DISCAPACIDAD - capítulo especial */
+    .cap-disc .cap-header{border-bottom-color:#7c3aed;}
+    .cap-disc .cap-num{background:#7c3aed;color:#fff;}
+    .cap-disc .cap-sub{color:#7c3aed;}
+    .cap-disc .articulo{border-left-color:#7c3aed;}
+    .cap-disc .art-num{color:#7c3aed;}
+    .disc-banner{background:linear-gradient(135deg,#7c3aed,#4c1d95);color:#fff;border-radius:10px;padding:20px 22px;margin-bottom:20px;text-align:center;}
+    .disc-banner p{font-size:13px;line-height:1.75;opacity:.9;margin-top:8px;}
+    .disc-banner strong{font-family:'Playfair Display',serif;font-size:16px;display:block;margin-bottom:4px;}
+    /* DIVIDER */
+    .divider{display:flex;align-items:center;gap:12px;margin:32px 0;}
+    .div-line{flex:1;height:1px;background:rgba(201,168,76,.25);}
+    .div-star{color:var(--accent);font-size:14px;}
+    /* FOOTER */
+    footer{background:var(--dark);color:rgba(245,240,232,.5);text-align:center;padding:28px 20px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;}
+    footer span{color:var(--accent);}
+    /* PRINT */
+    @media print{.nav-index{display:none;}.header{-webkit-print-color-adjust:exact;}}
+  </style>
+</head>
+<body>
+
+<!-- ENCABEZADO -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-logo">✊</div>
+    <div class="header-sub">Documento Oficial</div>
+    <h1 class="header-title">Estatuto Orgánico<br/>Asamblea Multisectorial</h1>
+    <div class="header-divider"><div class="hdl"></div><span style="color:var(--accent);font-size:18px;">⚖</span><div class="hdl"></div></div>
+    <div class="header-date">Versión actualizada — Junio 2026</div>
+  </div>
+</div>
+
+<!-- ÍNDICE -->
+<div class="nav-index">
+  <div class="nav-index-inner">
+    <div class="nav-title">Índice de Capítulos</div>
+    <div class="nav-grid">
+      <div class="nav-item"><a href="#cap1">I. Denominación y Domicilio</a></div>
+      <div class="nav-item"><a href="#cap2">II. Principios y Objetivos</a></div>
+      <div class="nav-item"><a href="#cap3">III. Libertades Fundamentales</a></div>
+      <div class="nav-item"><a href="#cap4">IV. Membresía y Participación</a></div>
+      <div class="nav-item"><a href="#cap5">V. Tipos de Convocatoria</a></div>
+      <div class="nav-item"><a href="#cap6">VI. Autoridades y Funciones</a></div>
+      <div class="nav-item"><a href="#cap7">VII. Personas con Discapacidad</a></div>
+      <div class="nav-item"><a href="#cap8">VIII. Patrimonio y Finanzas</a></div>
+      <div class="nav-item"><a href="#cap9">IX. Reforma y Disolución</a></div>
+      <div class="nav-item"><a href="#cap10">X. Disposiciones Finales</a></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENIDO -->
+<div class="content">
+
+  <!-- PREÁMBULO -->
+  <div class="divider"><div class="div-line"></div><span class="div-star">✦</span><span class="div-star">✦</span><span class="div-star">✦</span><div class="div-line"></div></div>
+  <div class="highlight" style="text-align:center;font-family:'Playfair Display',serif;font-size:15px;font-style:italic;">
+    "La Asamblea Multisectorial es un espacio plural, democrático y ciudadano, fundado en la dignidad humana, la participación activa y el compromiso irrestricto con la Constitución y los derechos de todos."
+  </div>
+  <div class="divider"><div class="div-line"></div><span class="div-star">✦</span><div class="div-line"></div></div>
+
+  <!-- CAPÍTULO I -->
+  <div class="capitulo" id="cap1">
+    <div class="cap-header">
+      <div class="cap-num">I</div>
+      <div>
+        <div class="cap-title">Denominación y Domicilio</div>
+        <div class="cap-sub">Identidad institucional</div>
+      </div>
+    </div>
+
+    <div class="articulo">
+      <div class="art-num">Artículo 1°</div>
+      <div class="art-title">Denominación</div>
+      <div class="art-text">La organización se denomina <strong>Asamblea Multisectorial</strong>, en adelante "la Asamblea", y es una entidad civil, apartidaria, pluralista y sin fines de lucro, integrada por ciudadanos y organizaciones de distintos sectores de la sociedad civil.</div>
+    </div>
+
+    <div class="articulo">
+      <div class="art-num">Artículo 2°</div>
+      <div class="art-title">Domicilio y Alcance</div>
+      <div class="art-text">La Asamblea tiene su domicilio en la República Argentina y podrá extender sus actividades a todo el territorio nacional, así como establecer vínculos con organizaciones provinciales, municipales e internacionales que compartan sus principios.</div>
+    </div>
+  </div>
+
+  <!-- CAPÍTULO II -->
+  <div class="capitulo" id="cap2">
+    <div class="cap-header">
+      <div class="cap-num">II</div>
+      <div>
+        <div class="cap-title">Principios y Objetivos</div>
+        <div class="cap-sub">Fundamentos de la organización</div>
+      </div>
+    </div>
+
+    <div class="articulo">
+      <div class="art-num">Artículo 3°</div>
+      <div class="art-title">Principios Fundamentales</div>
+      <div class="art-text">
+        <p>La Asamblea Multisectorial se rige por los siguientes principios:</p>
+        <ul>
+          <li><strong>Respeto irrestricto a la Constitución Nacional</strong>, la Constitución Provincial y la Carta Orgánica Municipal vigentes. Ninguna decisión, acción o resolución de la Asamblea podrá contravenir el ordenamiento jurídico constitucional.</li>
+          <li><strong>Pluralismo y diversidad:</strong> Se reconoce y valora la multiplicidad de voces, sectores, ideologías y culturas que integran la sociedad civil.</li>
+          <li><strong>Democracia participativa:</strong> Las decisiones se toman de manera colectiva, transparente y con respeto a las minorías.</li>
+          <li><strong>Apartidismo:</strong> La Asamblea no responde a ningún partido político ni a intereses sectoriales de poder.</li>
+          <li><strong>Solidaridad y bien común:</strong> El interés colectivo prevalece sobre el individual en el marco de la organización.</li>
+          <li><strong>Transparencia:</strong> Todos los actos administrativos, financieros y de decisión son públicos y accesibles a los miembros.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="articulo">
+      <div class="art-num">Artículo 4°</div>
+      <div class="art-title">Objetivos</div>
+      <div class="art-text">
+        <ul>
+          <li>Promover la participación ciudadana activa en los asuntos de interés público.</li>
+          <li>Articular demandas y propuestas de los distintos sectores de la sociedad civil.</li>
+          <li>Defender los derechos constitucionales de todos los ciudadanos sin distinción.</li>
+          <li>Fomentar el diálogo constructivo entre sectores sociales, institucionales y gubernamentales.</li>
+          <li>Contribuir al fortalecimiento de la democracia y el Estado de Derecho.</li>
+          <li>Proteger y promover los derechos de los grupos vulnerables, con especial atención a las personas con discapacidad.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAPÍTULO III -->
+  <div class="capitulo" id="cap3">
+    <div class="cap-header">
+      <div class="cap-num">III</div>
+      <div>
+        <div class="cap-title">Libertades Fundamentales</div>
+        <div class="cap-sub">Valores que la Asamblea defiende y promueve</div>
+      </div>
+    </div>
+
+    <div class="articulo">
+      <div class="art-num">Artículo 5°</div>
+      <div class="art-title">Defensa de las Libertades</div>
+      <div class="art-text">
+        <p>La Asamblea Multisectorial declara su compromiso activo en la defensa, promoción y protección de las siguientes libertades fundamentales, reconocidas en la Constitución Nacional:</p>
+        <ul>
+          <li><strong>Libertad de Expresión:</strong> Todo ciudadano tiene derecho a expresar sus ideas, opiniones y creencias sin censura ni represalia. La Asamblea rechaza toda forma de silenciamiento o persecución por el ejercicio de este derecho.</li>
+          <li><strong>Libertad de Culto:</strong> Se respeta y garantiza el derecho de cada persona a profesar libremente su fe, religión o espiritualidad, sin que ello genere discriminación o exclusión.</li>
+          <li><strong>Libertad de Identidad:</strong> Toda persona tiene derecho a construir y expresar su identidad en todas sus dimensiones — cultural, de género, étnica y social — sin ser objeto de discriminación.</li>
+          <li><strong>Libertad de Trabajo:</strong> Se defiende el derecho al trabajo digno, a la libre elección de actividad laboral y a condiciones justas de empleo para todos los ciudadanos.</li>
+          <li><strong>Libertad de Arte y Cultura:</strong> La Asamblea reconoce y protege la creación artística y cultural como expresión esencial del ser humano y herramienta de transformación social.</li>
+        </ul>
+        <div class="highlight">Cualquier restricción arbitraria a estas libertades, proveniente de actores públicos o privados, será objeto de pronunciamiento y acción por parte de la Asamblea.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAPÍTULO IV -->
+  <div class="capitulo" id="cap4">
+    <div class="cap-header">
+      <div class="cap-num">IV</div>
+      <div>
+        <div class="cap-title">Membresía y Participación</div>
+        <div class="cap-sub">Condiciones para ser miembro activo</div>
+      </div>
+    </div>
+
+    <div class="articulo">
+      <div class="art-num">Artículo 6°</div>
+      <div class="art-title">Categorías de Membresía</div>
+      <div class="art-text">
+        <p>Se establecen las siguientes categorías de membresía:</p>
+        <ul>
+          <li><strong>Adherente:</strong> Persona o entidad que comparte los principios de la Asamblea y participa de sus actividades sin derecho a voto.</li>
+          <li><strong>Colaborador:</strong> Miembro con participación activa y sostenida, con menos de un (1) año de antigüedad. Tiene voz pero no voto en las asambleas.</li>
+          <li><strong>Miembro Activo:</strong> Miembro con <strong>mínimo un (1) año de colaboración efectiva y continua</strong>, con pleno derecho a voz y voto en todas las instancias de decisión.</li>
+          <li><strong>Miembro Fundador:</strong> Aquellas personas que constituyeron la Asamblea en su origen, con los mismos derechos del Miembro Activo más los derechos específicos estipulados en el presente estatuto.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="articulo">
+      <div class="art-num">Artículo 7°</div>
+      <div class="art-title">Requisitos para Miembro Activo con Voz y Voto</div>
+      <div class="art-text">
+        <p>Para adquirir la condición de <strong>Miembro Activo con voz y voto</strong> se requiere:</p>
+        <ul>
+          <li>Haber colaborado de manera efectiva, continua y comprobable por un período <strong>mínimo de un (1) año</strong>.</li>
+          <li>Suscribir y respetar el presente Estatuto y los principios de la Asamblea.</li>
+          <li>No tener sanciones disciplinarias vigentes.</li>
+          <li>Haber participado en al menos el 50% de las convocatorias durante el último año.</li>
+          <li>Ser avalado por dos (2) Miembros Activos o Fundadores.</li>
+        </ul>
+        <div class="highlight">La permanencia en la categoría de Miembro Activo se renueva anualmente mediante participación efectiva. La inactividad injustificada por más de seis (6) meses consecutivos implica la pérdida del derecho a voto.</div>
+      </div>
+    </div>
+
+    <div class="articulo">
+      <div class="art-num">Artículo 8°</div>
+      <div class="art-title">Derechos y Deberes de los Miembros</div>
+      <div class="art-text">
+        <p><strong>Derechos:</strong></p>
+        <ul>
+          <li>Participar en las actividades y convocatorias según su categoría.</li>
+          <li>Acceder a la información institucional.</li>
+          <li>Presentar propuestas y proyectos ante la Asamblea.</li>
+          <li>Ser escuchado y respetado en su dignidad.</li>
+        </ul>
+        <p><strong>Deberes:</strong></p>
+        <ul>
+          <li>Respetar el presente Estatuto y las decisiones asamblearias.</li>
+          <li>Mantener conducta acorde a los principios de la organización.</li>
+          <li>Contribuir activamente según sus posibilidades.</li>
+          <li>Respetar a todos los miembros sin distinción.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAPÍTULO V -->
+  <div class="capitulo" id="cap5">
+    <div class="cap-header">
+      <div class="cap-num">V</div>
+      <div>
+        <div class="cap-title">Tipos de Convocatoria</div>
+        <div class="cap-sub">Modalidades de reunión asamblearia</div>
+      </div>
+    </div>
+
+    <div class="articulo">
+      <div class="art-num">Artículo 9°</div>
+      <div class="art-title">Clasificación de Convocatorias</div>
+      <div class="art-text">
+        <p>La Asamblea Multisectorial reconoce <strong>tres tipos de convocatoria</strong>, cada una con características, quórum y efectos jurídicos distintos:</p>
+        <div class="conv-grid">
+          <div class="conv-card conv-a">
+            <div class="conv-label">Tipo A</div>
+            <div class="conv-name">No Vinculante</div>
+            <div class="conv-desc">Espacio de consulta, debate y formación de consenso. Sus resoluciones son orientativas y no obligan a la organización. No requiere quórum especial. Abierta a adherentes, colaboradores y público general.</div>
+          </div>
+          <div class="conv-card conv-b">
+            <div class="conv-label">Tipo B</div>
+            <div class="conv-name">Ordinaria</div>
+            <div class="conv-desc">Reunión periódica de gestión y seguimiento. Sus resoluciones son vinculantes para los miembros. Requiere quórum simple (50%+1 de Miembros Activos). Se celebra con frecuencia mensual o según calendario aprobado.</div>
+          </div>
+          <div class="conv-card conv-c">
+            <div class="conv-label">Tipo C</div>
+            <div class="conv-name">Extraordinaria</div>
+            <div class="conv-desc">Convocada ante situaciones urgentes o de gran trascendencia institucional. Requiere quórum calificado (2/3 de Miembros Activos). Solo puede tratar el temario específico por el que fue convocada. Sus resoluciones tienen máxima jerarquía.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="articulo">
+      <div class="art-num">Artículo 10°</div>
+      <div class="art-title">Procedimiento de Convocatoria</div>
+      <div class="art-text">
+        <ul>
+          <li><strong>No Vinculante:</strong> Puede ser convocada por cualquier miembro con 48 horas de anticipación.</li>
+          <li><strong>Ordinaria:</strong> Debe convocarse con al menos 7 días de antelación, mediante comunicación escrita a todos los Miembros Activos.</li>
+          <li><strong>Extraordinaria:</strong> Requiere convocatoria firmada por al menos el 30% de los Miembros Activos o por la totalidad de la Comisión Directiva, con 5 días hábiles de antelación mínima.</li>
+        </ul>
+        <div class="highlight">Toda convocatoria deberá incluir: fecha, hora, lugar o modalidad (presencial/virtual), orden del día y tipo de convocatoria. La omisión de estos elementos invalida la sesión.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAPÍTULO VI -->
+  <div class="capitulo" id="cap6">
+    <div class="cap-header">
+      <div class="cap-num">VI</div>
+      <div>
+        <div class="cap-title">Autoridades y Funciones</div>
+        <div class="cap-sub">Estructura de conducción</div>
+      </div>
+    </div>
+
+    <div class="articulo">
+      <div class="art-num">Artículo 11°</div>
+      <div class="art-title">Órganos de Gobierno</div>
+      <div class="art-text">
+        <ul>
+          <li><strong>Asamblea General:</strong> Máxima autoridad de la organización. Integrada por todos los Miembros Activos y Fundadores.</li>
+          <li><strong>Comisión Directiva:</strong> Órgano ejecutivo elegido por la Asamblea General. Compuesta por Presidente/a, Vicepresidente/a, Secretario/a, Tesorero/a y vocales.</li>
+          <li><strong>Comisión Revisora de Cuentas:</strong> Órgano de fiscalización interno.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="articulo">
+      <div class="art-num">Artículo 12°</div>
+      <div class="art-title">Mandato y Permanencia</div>
+      <div class="art-text">
+        <p>Los miembros de la Comisión Directiva duran <strong>un (1) año</strong> en sus funciones, pudiendo ser reelectos por un período adicional consecutivo. Transcurridos dos mandatos consecutivos, deberán aguardar al menos un período antes de postularse nuevamente para el mismo cargo.</p>
+        <p>La renovación de mandatos se realizará mediante elección en Asamblea Ordinaria, con voto secreto de los Miembros Activos.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAPÍTULO VII — DISCAPACIDAD (especial) -->
+  <div class="capitulo cap-disc" id="cap7">
+    <div class="cap-header">
+      <div class="cap-num">VII</div>
+      <div>
+        <div class="cap-title">Personas con Discapacidad</div>
+        <div class="cap-sub">Capítulo especial — Defensa integral de derechos</div>
+      </div>
+    </div>
+
+    <div class="disc-banner">
+      <strong>♿ Compromiso Institucional con la Discapacidad</strong>
+      <p>La Asamblea Multisectorial asume como propio el compromiso de defender, promover y garantizar la plena inclusión, el respeto irrestricto y la igualdad de oportunidades de todas las personas con discapacidad, reconociendo su dignidad como valor supremo e innegociable.</p>
+    </div>
+
+    <div class="articulo">
+      <div class="art-num">Artículo 13°</div>
+      <div class="art-title">Declaración de Principios sobre Discapacidad</div>
+      <div class="art-text">
+        <p>La Asamblea Multisectorial reconoce que las personas con discapacidad son sujetos plenos de derechos y que la discapacidad es una condición de la diversidad humana que no implica limitación de la ciudadanía ni de la dignidad personal.</p>
+        <p>Se adhiere a los principios establecidos en:</p>
+        <ul>
+          <li>La <strong>Convención sobre los Derechos de las Personas con Discapacidad</strong> (ONU, ratificada por Argentina mediante Ley 26.378).</li>
+          <li>La <strong>Ley Nacional N° 22.431</strong> — Sistema de Protección Integral de los Discapacitados.</li>
+          <li>La <strong>Constitución Nacional Argentina</strong>, artículo 75 inc. 23.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="articulo">
+      <div class="art-num">Artículo 14°</div>
+      <div class="art-title">Derechos que la Asamblea Defiende y Apoya</div>
+      <div class="art-text">
+        <p>La Asamblea se compromete activamente a defender y promover:</p>
+        <ul>
+          <li><strong>Accesibilidad universal:</strong> Derecho a acceder a espacios físicos, transporte, tecnología, información y comunicación sin barreras.</li>
+          <li><strong>Educación inclusiva:</strong> Derecho a recibir educación de calidad en igualdad de condiciones, con los apoyos necesarios.</li>
+          <li><strong>Salud integral:</strong> Acceso a servicios de salud, rehabilitación, habilitación y atención especializada sin discriminación.</li>
+          <li><strong>Trabajo digno:</strong> Igualdad de oportunidades laborales y rechazo a toda forma de discriminación en el ámbito laboral.</li>
+          <li><strong>Participación política y social:</strong> Derecho a votar, ser elegido y participar activamente en la vida pública y en la propia Asamblea.</li>
+          <li><strong>Vida independiente:</strong> Derecho a vivir de manera autónoma, a elegir su lugar de residencia y a recibir los apoyos necesarios.</li>
+          <li><strong>Protección contra la violencia:</strong> Rechazo absoluto a toda forma de abuso, explotación y maltrato hacia personas con discapacidad.</li>
+          <li><strong>Identidad y reconocimiento:</strong> Derecho a ser reconocido como persona ante la ley y en todos los ámbitos sociales.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="articulo">
+      <div class="art-num">Artículo 15°</div>
+      <div class="art-title">Compromisos Institucionales</div>
+      <div class="art-text">
+        <p>La Asamblea Multisectorial se compromete a:</p>
+        <ul>
+          <li>Garantizar la <strong>accesibilidad de todas sus reuniones, comunicaciones y materiales</strong>, en formatos accesibles cuando sea necesario.</li>
+          <li>Incorporar la perspectiva de la discapacidad en todas sus acciones, propuestas y pronunciamientos.</li>
+          <li>Crear y mantener una <strong>Comisión de Discapacidad e Inclusión</strong> dentro de su estructura, integrada preferentemente por personas con discapacidad o sus familias.</li>
+          <li>Articular con organizaciones, familias y personas con discapacidad para conocer sus necesidades reales y actuar en consecuencia.</li>
+          <li>Pronunciarse públicamente ante toda situación de vulneración de derechos de personas con discapacidad en el ámbito local, provincial o nacional.</li>
+          <li>Promover legislación y políticas públicas que avancen en la plena inclusión.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="articulo">
+      <div class="art-num">Artículo 16°</div>
+      <div class="art-title">Comisión de Discapacidad e Inclusión</div>
+      <div class="art-text">
+        <p>Se crea la <strong>Comisión de Discapacidad e Inclusión</strong> como órgano permanente de la Asamblea, con las siguientes funciones:</p>
+        <ul>
+          <li>Monitorear el cumplimiento de los derechos de las personas con discapacidad en el ámbito de influencia de la Asamblea.</li>
+          <li>Elaborar informes periódicos sobre la situación de la discapacidad en la comunidad.</li>
+          <li>Proponer acciones concretas de inclusión y visibilización.</li>
+          <li>Servir de nexo entre la Asamblea y las organizaciones del sector.</li>
+          <li>Velar por que ninguna acción de la Asamblea genere exclusión o discriminación hacia personas con discapacidad.</li>
+        </ul>
+        <div class="highlight">La Comisión estará integrada por un mínimo de tres (3) personas, de las cuales al menos una (1) deberá ser persona con discapacidad o familiar directo de una persona con discapacidad.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAPÍTULO VIII -->
+  <div class="capitulo" id="cap8">
+    <div class="cap-header">
+      <div class="cap-num">VIII</div>
+      <div>
+        <div class="cap-title">Patrimonio y Finanzas</div>
+        <div class="cap-sub">Gestión económica de la organización</div>
+      </div>
+    </div>
+
+    <div class="articulo">
+      <div class="art-num">Artículo 17°</div>
+      <div class="art-title">Patrimonio</div>
+      <div class="art-text">El patrimonio de la Asamblea se conforma por: cuotas voluntarias de los miembros, donaciones, aportes de entidades públicas o privadas compatibles con sus principios, y todo bien adquirido a nombre de la organización. Ningún miembro, incluso fundador, podrá reclamar parte del patrimonio institucional como propio.</div>
+    </div>
+
+    <div class="articulo">
+      <div class="art-num">Artículo 18°</div>
+      <div class="art-title">Transparencia Financiera</div>
+      <div class="art-text">La Comisión Directiva presentará un informe financiero completo ante la Asamblea General al menos una vez al año. Todos los movimientos de fondos deberán estar respaldados por documentación y serán accesibles a cualquier Miembro Activo que los solicite.</div>
+    </div>
+  </div>
+
+  <!-- CAPÍTULO IX -->
+  <div class="capitulo" id="cap9">
+    <div class="cap-header">
+      <div class="cap-num">IX</div>
+      <div>
+        <div class="cap-title">Reforma del Estatuto y Disolución</div>
+        <div class="cap-sub">Modificaciones institucionales</div>
+      </div>
+    </div>
+
+    <div class="articulo">
+      <div class="art-num">Artículo 19°</div>
+      <div class="art-title">Reforma del Estatuto</div>
+      <div class="art-text">
+        <p>El presente Estatuto podrá ser reformado mediante Asamblea Extraordinaria convocada específicamente para ese fin, con los siguientes requisitos:</p>
+        <ul>
+          <li>Aprobación por las <strong>dos terceras partes (2/3)</strong> de los Miembros Activos presentes.</li>
+          <li>La convocatoria deberá indicar expresamente los artículos a reformar.</li>
+          <li>El texto propuesto deberá ser comunicado a todos los miembros con al menos 15 días de anticipación.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="articulo">
+      <div class="art-num">Artículo 20°</div>
+      <div class="art-title">Disolución de la Asamblea</div>
+      <div class="art-text">
+        <p>La disolución de la Asamblea Multisectorial es un acto de máxima gravedad institucional y solo podrá producirse bajo las siguientes condiciones <strong>concurrentes y obligatorias</strong>:</p>
+        <ul>
+          <li><strong>Acuerdo unánime del 100% de los Miembros Fundadores.</strong> No se admite ninguna excepción a este requisito. La ausencia o disidencia de cualquier miembro fundador impide la disolución.</li>
+          <li>En caso de que algún miembro fundador no pueda manifestarse personalmente, deberá hacer llegar su voluntad de manera <strong>fehaciente, escrita y autenticada</strong> (carta documento, escritura pública o medio equivalente).</li>
+          <li>La voluntad de disolver deberá ser ratificada en <strong>Asamblea Extraordinaria</strong> convocada exclusivamente para ese fin, con el quórum de los 2/3 de los Miembros Activos.</li>
+          <li>Deberá resolverse el destino del patrimonio, que será cedido a organizaciones sin fines de lucro con fines compatibles con los de la Asamblea.</li>
+        </ul>
+        <div class="highlight" style="border-left:4px solid #dc2626;background:rgba(220,38,38,.05);">
+          <strong>Cláusula de protección:</strong> Ninguna autoridad, comisión, sector o grupo de miembros — por mayoritario que sea — podrá disolver la Asamblea sin el acuerdo expreso, unánime y fehaciente de la totalidad de los miembros fundadores. Esta disposición no puede ser modificada sin el previo acuerdo de todos los miembros fundadores.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CAPÍTULO X -->
+  <div class="capitulo" id="cap10">
+    <div class="cap-header">
+      <div class="cap-num">X</div>
+      <div>
+        <div class="cap-title">Disposiciones Finales</div>
+        <div class="cap-sub">Vigencia y aplicación</div>
+      </div>
+    </div>
+
+    <div class="articulo">
+      <div class="art-num">Artículo 21°</div>
+      <div class="art-title">Vigencia</div>
+      <div class="art-text">El presente Estatuto entra en vigor desde su aprobación en Asamblea Constitutiva y permanecerá vigente hasta su reforma o disolución conforme a los procedimientos establecidos.</div>
+    </div>
+
+    <div class="articulo">
+      <div class="art-num">Artículo 22°</div>
+      <div class="art-title">Interpretación</div>
+      <div class="art-text">Ante cualquier caso no previsto en el presente Estatuto, se aplicarán los principios generales del derecho de asociaciones civiles, la legislación vigente y el espíritu fundacional de la Asamblea. La interpretación estará a cargo de la Asamblea General como máxima autoridad.</div>
+    </div>
+
+    <div class="articulo">
+      <div class="art-num">Artículo 23°</div>
+      <div class="art-title">Adhesión al Estatuto</div>
+      <div class="art-text">Todo nuevo miembro, al incorporarse a la Asamblea en cualquiera de sus categorías, declara conocer y aceptar íntegramente el presente Estatuto Orgánico y los principios que lo inspiran.</div>
+    </div>
+
+    <div class="divider"><div class="div-line"></div><span class="div-star">✦</span><span class="div-star">✦</span><span class="div-star">✦</span><div class="div-line"></div></div>
+
+    <div class="highlight" style="text-align:center;font-size:13px;">
+      Aprobado por la Asamblea Constitutiva de la <strong>Asamblea Multisectorial</strong><br/>
+      Versión actualizada — Junio 2026<br/><br/>
+      <em>"Por la unidad, la participación y el bien común."</em>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <span>Asamblea Multisectorial</span> &nbsp;·&nbsp; Estatuto Orgánico &nbsp;·&nbsp; Versión Junio 2026<br/>
+  <span style="color:rgba(245,240,232,.3);font-size:10px;margin-top:6px;display:block;">Documento de carácter público — Todos los derechos reservados</span>
+</footer>
+
+</body>
+</html>
